@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistema de Livraria - Documento de Requisitos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              pastel: {
+                blue: "#E6F3FF",
+                "blue-dark": "#B8E0FF",
+                purple: "#F0E6FF",
+                "purple-dark": "#E0CCFF",
+                green: "#E6FFE6",
+                "green-dark": "#CCFFCC",
+                pink: "#FFE6F0",
+                "pink-dark": "#FFCCDD",
+                yellow: "#FFF9E6",
+                "yellow-dark": "#FFF2CC",
+              },
+            },
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        box-sizing: border-box;
+      }
+    </style>
+    <style>
+      @view-transition {
+        navigation: auto;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-gradient-to-br from-pastel-blue to-pastel-purple min-h-screen font-sans"
+  >
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+      <!-- Header -->
+      <header
+        class="bg-white rounded-2xl shadow-sm border border-slate-100 p-8 mb-8"
+      >
+        <div class="text-center">
+          <h1 class="text-4xl font-light text-slate-800 mb-2">
+            Sistema de Livraria
+          </h1>
+          <p class="text-lg text-slate-600 mb-4">
+            Documento de Levantamento de Requisitos
+          </p>
+          <div
+            class="flex flex-wrap justify-center gap-4 text-sm text-slate-500"
+          >
+            <span class="bg-pastel-green px-3 py-1 rounded-full"
+              >POO - Java</span
+            >
+            <span class="bg-pastel-yellow px-3 py-1 rounded-full"
+              >Prazo: 19/11/2025</span
+            >
+          </div>
+        </div>
+      </header>
+      <!-- Objetivo -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-blue rounded-lg flex items-center justify-center mr-3 text-lg"
+            >🎯</span
+          >
+          Objetivo
+        </h2>
+        <p class="text-slate-700 leading-relaxed mb-4">
+          Desenvolver um sistema de gerenciamento de empréstimos para
+          biblioteca, aplicando conceitos fundamentais de POO em Java.
+        </p>
+        <div class="bg-pastel-yellow rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-2">Conceitos Aplicados</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Classes &amp; Objetos</span
+            >
+            <span class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Encapsulamento</span
+            >
+            <span class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Herança</span
+            >
+            <span class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Polimorfismo</span
+            >
+            <span class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Coleções/Vetor</span
+            ><span
+              class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Abstração</span
+            ><span
+              class="bg-white px-3 py-1 rounded-full text-sm text-slate-700"
+              >Agregação</span
+            >
+          </div>
+        </div>
+      </section>
+      <!-- Escopo -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-green rounded-lg flex items-center justify-center mr-3 text-lg"
+            >📋</span
+          >
+          Escopo
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="bg-pastel-green rounded-lg p-4">
+            <h3 class="font-medium text-slate-800 mb-3">Funcional</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start">
+                <span class="text-green-500 mr-2">•</span>Gerenciamento de
+                livros
+              </li>
+              <li class="flex items-start">
+                <span class="text-green-500 mr-2">•</span>Cadastro de usuários
+              </li>
+              <li class="flex items-start">
+                <span class="text-green-500 mr-2">•</span>Controle de
+                empréstimos
+              </li>
+              <li class="flex items-start">
+                <span class="text-green-500 mr-2">•</span>Relatórios e consultas
+              </li>
+            </ul>
+          </div>
+          <div class="bg-pastel-blue rounded-lg p-4">
+            <h3 class="font-medium text-slate-800 mb-3">Técnico</h3>
+            <ul class="space-y-2 text-sm text-slate-700">
+              <li class="flex items-start">
+                <span class="text-blue-500 mr-2">•</span>Interface console
+              </li>
+              <li class="flex items-start">
+                <span class="text-blue-500 mr-2">•</span>Java 17+
+              </li>
+              <li class="flex items-start">
+                <span class="text-blue-500 mr-2">•</span>Dados em memória
+              </li>
+              <li class="flex items-start">
+                <span class="text-blue-500 mr-2">•</span>Aplicação standalone
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- Regras de Negócio -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-purple rounded-lg flex items-center justify-center mr-3 text-lg"
+            >⚖️</span
+          >
+          Regras de Negócio
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="bg-pastel-purple rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-2">Empréstimos</h4>
+            <ul class="text-sm text-slate-700 space-y-1">
+              <li>• Máximo 3 livros por usuário</li>
+              <li>• Prazo de 14 dias</li>
+              <li>• Sem empréstimos com atraso</li>
+            </ul>
+          </div>
+          <div class="bg-pastel-pink rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-2">Validações</h4>
+            <ul class="text-sm text-slate-700 space-y-1">
+              <li>• Usuário deve estar cadastrado</li>
+              <li>• Livro deve estar disponível</li>
+              <li>• Todos os campos obrigatórios</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <!-- Requisitos Funcionais -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-pink rounded-lg flex items-center justify-center mr-3 text-lg"
+            >🔧</span
+          >
+          Requisitos Funcionais
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="bg-pastel-blue rounded-lg p-4 border-l-4 border-blue-300">
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF01 - Cadastrar Livro
+            </h4>
+            <p class="text-xs text-slate-600">
+              Título, autor, ISBN, categoria e quantidade
+            </p>
+          </div>
+          <div
+            class="bg-pastel-green rounded-lg p-4 border-l-4 border-green-300"
+          >
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF02 - Listar Livros
+            </h4>
+            <p class="text-xs text-slate-600">
+              Exibir todos com disponibilidade
+            </p>
+          </div>
+          <div
+            class="bg-pastel-purple rounded-lg p-4 border-l-4 border-purple-300"
+          >
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF03 - Cadastrar Usuário
+            </h4>
+            <p class="text-xs text-slate-600">Nome, CPF, email e telefone</p>
+          </div>
+          <div
+            class="bg-pastel-yellow rounded-lg p-4 border-l-4 border-yellow-300"
+          >
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF04 - Realizar Empréstimo
+            </h4>
+            <p class="text-xs text-slate-600">Emprestar respeitando regras</p>
+          </div>
+          <div class="bg-pastel-pink rounded-lg p-4 border-l-4 border-pink-300">
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF05 - Devolver Livro
+            </h4>
+            <p class="text-xs text-slate-600">Processar devoluções</p>
+          </div>
+          <div class="bg-pastel-blue rounded-lg p-4 border-l-4 border-blue-300">
+            <h4 class="font-medium text-slate-800 text-sm mb-2">
+              RF06 - Consultar Histórico
+            </h4>
+            <p class="text-xs text-slate-600">Empréstimos por usuário</p>
+          </div>
+        </div>
+      </section>
+      <!-- Como o Sistema Funciona -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-blue rounded-lg flex items-center justify-center mr-3 text-lg"
+            >⚙️</span
+          >
+          Como o Sistema Deve Funcionar
+        </h2>
+        <!-- Fluxo Principal -->
+        <div
+          class="mb-6 bg-gradient-to-r from-pastel-blue to-pastel-green rounded-lg p-4"
+        >
+          <h3 class="font-medium text-slate-800 mb-3 text-center">
+            🔄 Fluxo Principal do Sistema
+          </h3>
+          <div class="bg-white rounded-lg p-4">
+            <div class="flex items-center justify-center space-x-4 text-sm">
+              <div
+                class="bg-blue-100 px-3 py-2 rounded-lg text-blue-800 font-medium"
+              >
+                Inicialização
+              </div>
+              <span class="text-slate-400">→</span>
+              <div
+                class="bg-green-100 px-3 py-2 rounded-lg text-green-800 font-medium"
+              >
+                Menu Principal
+              </div>
+              <span class="text-slate-400">→</span>
+              <div
+                class="bg-yellow-100 px-3 py-2 rounded-lg text-yellow-800 font-medium"
+              >
+                Funcionalidade
+              </div>
+              <span class="text-slate-400">→</span>
+              <div
+                class="bg-purple-100 px-3 py-2 rounded-lg text-purple-800 font-medium"
+              >
+                Retorno/Saída
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Fluxos Detalhados -->
+        <div class="grid lg:grid-cols-2 gap-6">
+          <!-- Fluxo 1: Inicialização -->
+          <div class="bg-pastel-blue rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-blue-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >1</span
+              >
+              🚀 Inicialização do Sistema
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-blue-500 mr-2 mt-1">1.</span>
+                <span
+                  >O programa inicia criando uma instância da classe
+                  <strong>Biblioteca</strong></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-500 mr-2 mt-1">2.</span>
+                <span
+                  >Carrega dados iniciais: alguns livros, autores e usuários
+                  pré-cadastrados</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-500 mr-2 mt-1">3.</span>
+                <span
+                  >Exibe mensagem de boas-vindas:
+                  <em>"=== Sistema de Biblioteca ==="</em></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-500 mr-2 mt-1">4.</span>
+                <span>Entra no loop principal do menu</span>
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 2: Menu Principal -->
+          <div class="bg-pastel-green rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-green-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >2</span
+              >
+              📋 Menu Principal (Loop)
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-green-500 mr-2 mt-1">1.</span>
+                <span>Exibe opções do menu numeradas (1-7)</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-green-500 mr-2 mt-1">2.</span>
+                <span
+                  >Aguarda entrada do usuário via <strong>Scanner</strong></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-green-500 mr-2 mt-1">3.</span>
+                <span>Valida a opção (1-7) com <strong>try-catch</strong></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-green-500 mr-2 mt-1">4.</span>
+                <span>Chama método correspondente ou exibe erro</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-green-500 mr-2 mt-1">5.</span>
+                <span>Retorna ao menu (exceto opção "Sair")</span>
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 3: Cadastro de Livro -->
+          <div class="bg-pastel-yellow rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-yellow-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >3</span
+              >
+              📚 Cadastro de Livro
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">1.</span>
+                <span>Solicita: <em>"Digite o título do livro:"</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">2.</span>
+                <span>Solicita: <em>"Digite o nome do autor:"</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">3.</span>
+                <span>Verifica se autor existe, senão cria novo</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">4.</span>
+                <span>Solicita ISBN e quantidade disponível</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">5.</span>
+                <span>Cria objeto Livro e adiciona à lista</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">6.</span>
+                <span
+                  >Confirma:
+                  <em>"Livro cadastrado com sucesso! ID: X"</em></span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 4: Listagem de Livros -->
+          <div class="bg-pastel-purple rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-purple-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >4</span
+              >
+              📖 Listagem de Livros
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-purple-500 mr-2 mt-1">1.</span>
+                <span
+                  >Pergunta:
+                  <em
+                    >"Deseja ver (1) Todos ou (2) Apenas disponíveis?"</em
+                  ></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-500 mr-2 mt-1">2.</span>
+                <span>Filtra lista conforme escolha do usuário</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-500 mr-2 mt-1">3.</span>
+                <span>Exibe cabeçalho: <em>"=== LIVROS ==="</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-500 mr-2 mt-1">4.</span>
+                <span
+                  >Para cada livro:
+                  <em>"ID: X | Título | Autor | Status"</em></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-500 mr-2 mt-1">5.</span>
+                <span>Se lista vazia: <em>"Nenhum livro encontrado"</em></span>
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 5: Cadastro de Usuário -->
+          <div class="bg-pastel-pink rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-pink-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >5</span
+              >
+              👤 Cadastro de Usuário
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">1.</span>
+                <span
+                  >Pergunta:
+                  <em
+                    >"Tipo de usuário: (1) Estudante (2) Bibliotecária"</em
+                  ></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">2.</span>
+                <span>Solicita dados básicos: nome, CPF, email, telefone</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">3.</span>
+                <span>Valida CPF (formato) e email (contém @)</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">4.</span>
+                <span>Se Estudante: solicita matrícula e curso</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">5.</span>
+                <span>Se Bibliotecária: solicita número funcionário</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-pink-500 mr-2 mt-1">6.</span>
+                <span>Cria objeto (polimorfismo) e confirma cadastro</span>
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 6: Realizar Empréstimo -->
+          <div
+            class="bg-gradient-to-br from-pastel-blue to-pastel-green rounded-lg p-4"
+          >
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-blue-500 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >6</span
+              >
+              🔄 Realizar Empréstimo (Fluxo Completo)
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">1.</span>
+                <span
+                  ><strong>Exibir livros disponíveis</strong>
+                  automaticamente</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">2.</span>
+                <span>Solicita: <em>"Digite o ID do livro desejado:"</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">3.</span>
+                <span
+                  ><strong>Validar livro:</strong> existe? está
+                  disponível?</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">4.</span>
+                <span>Solicita: <em>"Digite seu nome completo:"</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">5.</span>
+                <span><strong>Buscar usuário</strong> na lista pelo nome</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">6.</span>
+                <span
+                  ><strong>Verificar regras:</strong> usuário tem menos de 3
+                  empréstimos?</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">7.</span>
+                <span
+                  ><strong>Verificar atrasos:</strong> usuário tem empréstimos
+                  vencidos?</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">8.</span>
+                <span
+                  ><strong>Se aprovado:</strong> criar Emprestimo, marcar livro
+                  indisponível</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">9.</span>
+                <span
+                  >Calcular data devolução (+14 dias) e confirmar operação</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-blue-600 mr-2 mt-1">10.</span>
+                <span
+                  ><strong>Mensagem:</strong>
+                  <em
+                    >"Empréstimo realizado! Devolução até: DD/MM/AAAA"</em
+                  ></span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 7: Devolver Livro -->
+          <div
+            class="bg-gradient-to-br from-pastel-purple to-pastel-pink rounded-lg p-4"
+          >
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-purple-500 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >7</span
+              >
+              📥 Devolver Livro
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">1.</span>
+                <span
+                  ><strong>Listar empréstimos ativos</strong>
+                  automaticamente</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">2.</span>
+                <span
+                  >Solicita:
+                  <em>"Digite o ID do empréstimo para devolução:"</em></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">3.</span>
+                <span><strong>Buscar empréstimo</strong> na lista pelo ID</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">4.</span>
+                <span
+                  ><strong>Calcular atraso:</strong> data atual &gt; data
+                  devolução?</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">5.</span>
+                <span
+                  ><strong>Se em atraso:</strong> calcular dias e exibir
+                  aviso</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">6.</span>
+                <span
+                  ><strong>Processar devolução:</strong> marcar livro
+                  disponível</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">7.</span>
+                <span>Remover empréstimo da lista ativa</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-purple-600 mr-2 mt-1">8.</span>
+                <span
+                  ><strong>Confirmar:</strong>
+                  <em>"Devolução realizada com sucesso!"</em></span
+                >
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 8: Consultar Histórico -->
+          <div class="bg-pastel-yellow rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-yellow-500 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >8</span
+              >
+              📊 Consultar Histórico
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">1.</span>
+                <span>Solicita: <em>"Digite o nome do usuário:"</em></span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">2.</span>
+                <span><strong>Buscar usuário</strong> na lista pelo nome</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">3.</span>
+                <span
+                  ><strong>Filtrar empréstimos</strong> (ativos + histórico) do
+                  usuário</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">4.</span>
+                <span>Exibir cabeçalho com nome do usuário</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">5.</span>
+                <span
+                  >Para cada empréstimo: livro, data empréstimo, status</span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-yellow-600 mr-2 mt-1">6.</span>
+                <span>Mostrar total de empréstimos realizados</span>
+              </div>
+            </div>
+          </div>
+          <!-- Fluxo 9: Encerramento -->
+          <div class="bg-slate-100 rounded-lg p-4">
+            <h4 class="font-medium text-slate-800 mb-3 flex items-center">
+              <span
+                class="w-6 h-6 bg-slate-500 text-white rounded-full flex items-center justify-center text-sm mr-2"
+                >9</span
+              >
+              🚪 Encerramento do Sistema
+            </h4>
+            <div class="space-y-2 text-sm text-slate-700">
+              <div class="flex items-start">
+                <span class="text-slate-600 mr-2 mt-1">1.</span>
+                <span>Usuário escolhe opção <em>"Sair"</em> no menu</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-slate-600 mr-2 mt-1">2.</span>
+                <span
+                  >Sistema exibe:
+                  <em>"Obrigado por usar o Sistema de Biblioteca!"</em></span
+                >
+              </div>
+              <div class="flex items-start">
+                <span class="text-slate-600 mr-2 mt-1">3.</span>
+                <span>Fecha Scanner e finaliza execução</span>
+              </div>
+              <div class="flex items-start">
+                <span class="text-slate-600 mr-2 mt-1">4.</span>
+                <span
+                  ><strong>Dados são perdidos</strong> (sistema em
+                  memória)</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Exemplo de Menu -->
+        <div class="mt-6 bg-slate-50 rounded-lg p-4 border-l-4 border-blue-400">
+          <h4 class="font-medium text-slate-800 mb-3">
+            💻 Exemplo de Interface Console
+          </h4>
+          <div
+            class="bg-slate-800 text-green-400 p-4 rounded-lg font-mono text-sm"
+          >
+            <div class="mb-2">===============================</div>
+            <div class="mb-2 text-yellow-400">SISTEMA DE BIBLIOTECA</div>
+            <div class="mb-4">===============================</div>
+            <div class="mb-1">1. Cadastrar Livro</div>
+            <div class="mb-1">2. Listar Livros</div>
+            <div class="mb-1">3. Cadastrar Usuário</div>
+            <div class="mb-1">4. Realizar Empréstimo</div>
+            <div class="mb-1">5. Devolver Livro</div>
+            <div class="mb-1">6. Consultar Histórico</div>
+            <div class="mb-4">7. Sair</div>
+            <div class="text-cyan-400">Digite sua opção: _</div>
+          </div>
+        </div>
+        <!-- Tratamento de Erros -->
+        <div class="mt-6 bg-red-50 border border-red-200 rounded-lg p-4">
+          <h4 class="font-medium text-red-800 mb-3">
+            ⚠️ Tratamento de Erros Obrigatório
+          </h4>
+          <div class="grid md:grid-cols-2 gap-4 text-sm text-red-700">
+            <div>
+              <h5 class="font-medium mb-2">Validações de Entrada:</h5>
+              <ul class="space-y-1">
+                <li>
+                  • Opção inválida no menu →
+                  <em>"Opção inválida! Digite 1-7"</em>
+                </li>
+                <li>• ID não numérico → <em>"ID deve ser um número!"</em></li>
+                <li>• Campos vazios → <em>"Campo obrigatório!"</em></li>
+                <li>• CPF inválido → <em>"CPF deve ter 11 dígitos"</em></li>
+              </ul>
+            </div>
+            <div>
+              <h5 class="font-medium mb-2">Regras de Negócio:</h5>
+              <ul class="space-y-1">
+                <li>• Livro indisponível → <em>"Livro não disponível"</em></li>
+                <li>
+                  • Usuário não encontrado → <em>"Usuário não cadastrado"</em>
+                </li>
+                <li>
+                  • Limite excedido → <em>"Usuário já possui 3 empréstimos"</em>
+                </li>
+                <li>
+                  • Empréstimo em atraso →
+                  <em>"Usuário possui empréstimos em atraso"</em>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Estrutura de Classes -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-yellow rounded-lg flex items-center justify-center mr-3 text-lg"
+            >🏗️</span
+          >
+          Estrutura de Classes
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Classe Livro -->
+          <div class="bg-slate-50 rounded-lg p-4 font-mono text-sm">
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Livro
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- id: int</div>
+              <div>- titulo: String</div>
+              <div>- autor: Autor</div>
+              <div>- disponivel: boolean</div>
+              <div>- dataCadastro: LocalDate</div>
+              <div>- dataAtualizacao: LocalDate</div>
+            </div>
+          </div>
+          <!-- Classe Autor -->
+          <div class="bg-slate-50 rounded-lg p-4 font-mono text-sm">
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Autor
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- id: int</div>
+              <div>- nome: String</div>
+              <div>- dataNascimento: LocalDate</div>
+            </div>
+          </div>
+          <!-- Classe Usuario (Abstrata) -->
+          <div
+            class="bg-slate-50 rounded-lg p-4 font-mono text-sm border-2 border-blue-200"
+          >
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Usuario <span class="text-xs text-blue-600">(abstract)</span>
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- id: int</div>
+              <div>- nome: String</div>
+              <div>- cpf: String</div>
+              <div>- email: String</div>
+              <div>- telefone: String</div>
+            </div>
+          </div>
+          <!-- Classe Bibliotecaria -->
+          <div
+            class="bg-pastel-green rounded-lg p-4 font-mono text-sm border-l-4 border-green-400"
+          >
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Bibliotecaria
+              <span class="text-xs text-green-600">extends Usuario</span>
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- numeroFuncionario: String</div>
+              <div>+ gerenciarLivros()</div>
+              <div>+ gerarRelatorios()</div>
+            </div>
+          </div>
+          <!-- Classe Estudante -->
+          <div
+            class="bg-pastel-blue rounded-lg p-4 font-mono text-sm border-l-4 border-blue-400"
+          >
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Estudante
+              <span class="text-xs text-blue-600">extends Usuario</span>
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- matricula: String</div>
+              <div>- curso: String</div>
+              <div>+ realizarEmprestimo()</div>
+            </div>
+          </div>
+          <!-- Classe Emprestimo -->
+          <div class="bg-slate-50 rounded-lg p-4 font-mono text-sm">
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Emprestimo
+            </div>
+            <div class="text-slate-600 space-y-1">
+              <div>- id: int</div>
+              <div>- livro: Livro</div>
+              <div>- nomeUsuario: String</div>
+              <div>- dataEmprestimo: LocalDate</div>
+              <div>- dataDevolucao: LocalDate</div>
+            </div>
+          </div>
+          <!-- Classe Biblioteca -->
+          <div
+            class="bg-slate-50 rounded-lg p-4 font-mono text-sm col-span-full lg:col-span-2"
+          >
+            <div
+              class="font-bold text-slate-800 border-b border-slate-300 pb-2 mb-2"
+            >
+              Biblioteca
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="text-slate-600 space-y-1">
+                <div class="font-medium text-slate-700 mb-1">Atributos:</div>
+                <div>- livros: List&lt;Livro&gt;</div>
+                <div>- autores: List&lt;Autor&gt;</div>
+                <div>- usuarios: List&lt;Usuario&gt;</div>
+                <div>- emprestimos: List&lt;Emprestimo&gt;</div>
+              </div>
+              <div class="text-slate-600 space-y-1">
+                <div class="font-medium text-slate-700 mb-1">Métodos:</div>
+                <div>+ cadastrarLivro()</div>
+                <div>+ cadastrarAutor()</div>
+                <div>+ cadastrarUsuario()</div>
+                <div>+ realizarEmprestimo()</div>
+                <div>+ devolverLivro()</div>
+                <div>+ buscarLivro()</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Relacionamentos -->
+        <div class="mt-6 bg-pastel-purple rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3">Relacionamentos</h3>
+          <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+            <div>
+              <div class="font-medium mb-2">Composição/Agregação:</div>
+              <ul class="space-y-1">
+                <li>
+                  • <strong>Livro</strong> possui um
+                  <strong>Autor</strong> (N:1)
+                </li>
+                <li>
+                  • <strong>Emprestimo</strong> referencia um
+                  <strong>Livro</strong> (N:1)
+                </li>
+                <li>
+                  • <strong>Biblioteca</strong> gerencia todas as entidades
+                </li>
+              </ul>
+            </div>
+            <div>
+              <div class="font-medium mb-2">Herança:</div>
+              <ul class="space-y-1">
+                <li>
+                  • <strong>Bibliotecaria</strong> extends
+                  <strong>Usuario</strong>
+                </li>
+                <li>
+                  • <strong>Estudante</strong> extends <strong>Usuario</strong>
+                </li>
+                <li>
+                  • Aplicação de <strong>polimorfismo</strong> em operações
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Critérios de Avaliação -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6 mb-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-green rounded-lg flex items-center justify-center mr-3 text-lg"
+            >📊</span
+          >
+          Critérios de Avaliação
+        </h2>
+        <div class="grid md:grid-cols-2 gap-4">
+          <div class="space-y-3">
+            <div class="bg-pastel-blue rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium text-slate-800">
+                  Implementação Técnica
+                </h4>
+                <span
+                  class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-sm"
+                  >8pts</span
+                >
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1">
+                <li>• Classes e Objetos (2pts)</li>
+                <li>• Encapsulamento (2pts)</li>
+                <li>• Herança/Polimorfismo (2pts)</li>
+                <li>• Coleções (1pt)</li>
+                <li>• Exceções (1pt)</li>
+              </ul>
+            </div>
+            <div class="bg-pastel-green rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium text-slate-800">Funcionalidades</h4>
+                <span
+                  class="bg-green-100 text-green-800 px-2 py-1 rounded text-sm"
+                  >6pts</span
+                >
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1">
+                <li>• Cadastros (2pts)</li>
+                <li>• Empréstimos (3pts)</li>
+                <li>• Consultas (1pt)</li>
+              </ul>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="bg-pastel-purple rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium text-slate-800">Interface</h4>
+                <span
+                  class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-sm"
+                  >2pts</span
+                >
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1">
+                <li>• Menu Principal (1pt)</li>
+                <li>• Validações (1pt)</li>
+              </ul>
+            </div>
+            <div class="bg-pastel-yellow rounded-lg p-4">
+              <div class="flex justify-between items-center mb-2">
+                <h4 class="font-medium text-slate-800">Qualidade</h4>
+                <span
+                  class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-sm"
+                  >2pts</span
+                >
+              </div>
+              <ul class="text-sm text-slate-600 space-y-1">
+                <li>• Organização (1pt)</li>
+                <li>• Documentação (1pt)</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Checklist -->
+      <section
+        class="bg-white rounded-xl shadow-sm border border-slate-100 p-6"
+      >
+        <h2 class="text-2xl font-medium text-slate-800 mb-4 flex items-center">
+          <span
+            class="w-8 h-8 bg-pastel-pink rounded-lg flex items-center justify-center mr-3 text-lg"
+            >✅</span
+          >
+          Cronograma Detalhado - 5 Semanas
+        </h2>
+        <!-- Cronograma Visual -->
+        <div
+          class="mb-6 bg-gradient-to-r from-pastel-blue to-pastel-purple rounded-lg p-4"
+        >
+          <h3 class="font-medium text-slate-800 mb-3 text-center">
+            📅 Cronograma Semanal (2 aulas/semana)
+          </h3>
+          <div class="grid grid-cols-5 gap-2 text-center text-sm">
+            <div class="bg-white rounded-lg p-2 border-l-4 border-blue-400">
+              <div class="font-medium text-slate-800">Semana 1</div>
+              <div class="text-xs text-slate-600">Análise &amp; Design</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border-l-4 border-green-400">
+              <div class="font-medium text-slate-800">Semana 2</div>
+              <div class="text-xs text-slate-600">Classes Base</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border-l-4 border-yellow-400">
+              <div class="font-medium text-slate-800">Semana 3</div>
+              <div class="text-xs text-slate-600">Funcionalidades</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border-l-4 border-purple-400">
+              <div class="font-medium text-slate-800">Semana 4</div>
+              <div class="text-xs text-slate-600">Interface &amp; Testes</div>
+            </div>
+            <div class="bg-white rounded-lg p-2 border-l-4 border-pink-400">
+              <div class="font-medium text-slate-800">Semana 5</div>
+              <div class="text-xs text-slate-600">Finalização</div>
+            </div>
+          </div>
+        </div>
+        <!-- Semana 1 -->
+        <div class="mb-6 bg-pastel-blue rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3 flex items-center">
+            <span
+              class="w-6 h-6 bg-blue-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+              >1</span
+            >
+            Semana 1: Análise e Design (Aulas 1-2)
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                🎯 Aula 1 - Análise de Requisitos
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task1"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Ler e compreender todos os requisitos funcionais</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task2"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Identificar entidades principais (Livro, Usuario,
+                    Emprestimo)</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task3"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Mapear relacionamentos entre classes</span
+                  >
+                </label>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                📐 Aula 2 - Design das Classes
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task4"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar diagrama UML das classes principais</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task5"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Definir atributos e métodos de cada classe</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task6"
+                    class="mt-1 rounded border-slate-300 text-blue-500 focus:ring-blue-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Planejar hierarquia de herança (Usuario →
+                    Estudante/Bibliotecaria)</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Semana 2 -->
+        <div class="mb-6 bg-pastel-green rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3 flex items-center">
+            <span
+              class="w-6 h-6 bg-green-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+              >2</span
+            >
+            Semana 2: Implementação das Classes Base (Aulas 3-4)
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                🏗️ Aula 3 - Classes Fundamentais
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task7"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe Autor com atributos e métodos</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task8"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar classe Livro com encapsulamento</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task9"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe abstrata Usuario</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task10"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar construtores e métodos toString()</span
+                  >
+                </label>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                👥 Aula 4 - Herança e Polimorfismo
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task11"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe Estudante extends Usuario</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task12"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe Bibliotecaria extends Usuario</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task13"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar classe Emprestimo</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task14"
+                    class="mt-1 rounded border-slate-300 text-green-500 focus:ring-green-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Testar criação de objetos e herança</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Semana 3 -->
+        <div class="mb-6 bg-pastel-yellow rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3 flex items-center">
+            <span
+              class="w-6 h-6 bg-yellow-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+              >3</span
+            >
+            Semana 3: Lógica de Negócio e Funcionalidades (Aulas 5-6)
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                📚 Aula 5 - Classe Biblioteca e Cadastros
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task15"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe Biblioteca com ArrayList para coleções</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task16"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar método cadastrarLivro() com validações</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task17"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar método cadastrarUsuario() (polimorfismo)</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task18"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar métodos de busca (buscarLivro, buscarUsuario)</span
+                  >
+                </label>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                🔄 Aula 6 - Sistema de Empréstimos
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task19"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar método realizarEmprestimo()</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task20"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Aplicar regras: máximo 3 livros, disponibilidade</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task21"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar método devolverLivro()</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task22"
+                    class="mt-1 rounded border-slate-300 text-yellow-500 focus:ring-yellow-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Calcular e verificar atrasos (LocalDate)</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Semana 4 -->
+        <div class="mb-6 bg-pastel-purple rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3 flex items-center">
+            <span
+              class="w-6 h-6 bg-purple-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+              >4</span
+            >
+            Semana 4: Interface e Tratamento de Erros (Aulas 7-8)
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                🖥️ Aula 7 - Interface Console
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task23"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar classe Main com menu principal</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task24"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar Scanner para entrada de dados</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task25"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar métodos para cada funcionalidade do menu</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task26"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar loop principal do sistema</span
+                  >
+                </label>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                ⚠️ Aula 8 - Exceções e Validações
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task27"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar try-catch para entradas inválidas</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task28"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Validar CPF, email e campos obrigatórios</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task29"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar mensagens de erro amigáveis</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task30"
+                    class="mt-1 rounded border-slate-300 text-purple-500 focus:ring-purple-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Testar cenários de erro e exceções</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Semana 5 -->
+        <div class="mb-6 bg-pastel-pink rounded-lg p-4">
+          <h3 class="font-medium text-slate-800 mb-3 flex items-center">
+            <span
+              class="w-6 h-6 bg-pink-400 text-white rounded-full flex items-center justify-center text-sm mr-2"
+              >5</span
+            >
+            Semana 5: Finalização e Entrega (Aulas 9-10)
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                🔍 Aula 9 - Relatórios e Testes
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task31"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Implementar relatório de livros disponíveis</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task32"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar consulta de histórico por usuário</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task33"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Listar empréstimos em atraso</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task34"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Testar todas as funcionalidades do sistema</span
+                  >
+                </label>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-medium text-slate-700 mb-2">
+                📝 Aula 10 - Documentação e Entrega
+              </h4>
+              <div class="space-y-2">
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task35"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Adicionar comentários JavaDoc nas classes</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task36"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Organizar código e estrutura de pacotes</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task37"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Criar dados de teste para demonstração</span
+                  >
+                </label>
+                <label class="flex items-start space-x-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="task38"
+                    class="mt-1 rounded border-slate-300 text-pink-500 focus:ring-pink-200"
+                  />
+                  <span
+                    class="text-sm text-slate-700 group-hover:text-slate-900"
+                    >Preparar apresentação final do projeto</span
+                  >
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Dicas Importantes -->
+        <div
+          class="bg-gradient-to-r from-pastel-yellow to-pastel-green rounded-lg p-4 mb-4"
+        >
+          <h4 class="font-medium text-slate-800 mb-3">
+            💡 Dicas Importantes para o Desenvolvimento
+          </h4>
+          <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+            <div>
+              <h5 class="font-medium mb-2">🎯 Foco em POO:</h5>
+              <ul class="space-y-1">
+                <li>• Use private para atributos, public para métodos</li>
+                <li>• Implemente getters/setters adequadamente</li>
+                <li>• Aproveite herança para evitar código duplicado</li>
+                <li>• Use polimorfismo na lista de usuários</li>
+              </ul>
+            </div>
+            <div>
+              <h5 class="font-medium mb-2">⚡ Boas Práticas:</h5>
+              <ul class="space-y-1">
+                <li>• Teste cada funcionalidade após implementar</li>
+                <li>• Mantenha métodos pequenos e focados</li>
+                <li>• Use nomes descritivos para variáveis</li>
+                <li>• Documente código complexo</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <!-- Progress Bar -->
+        <div class="mt-6 bg-slate-100 rounded-full h-4 overflow-hidden">
+          <div
+            id="progressBar"
+            class="bg-gradient-to-r from-blue-400 via-green-400 via-yellow-400 via-purple-400 to-pink-400 h-full transition-all duration-500 ease-out"
+            style="width: 0%"
+          ></div>
+        </div>
+        <p id="progressText" class="text-center text-sm text-slate-600 mt-2">
+          Progresso: 0% (0/38 tarefas concluídas)
+        </p>
+      </section>
+    </main>
+
+    <script src="scripts.js"></script>
+  </body>
+</html>
